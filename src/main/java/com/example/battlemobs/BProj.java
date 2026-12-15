@@ -96,7 +96,7 @@ public class BProj extends Projectile {
         BMob.hit(e, s, dmg);
         Vec3 v = getDeltaMovement(); if (v.lengthSqr() > 1e-4) e.setDeltaMovement(e.getDeltaMovement().add(v.normalize().scale(kb)));
         if (heal > 0 && o instanceof LivingEntity l) l.heal(heal);
-        if (--pen <= 0) discard();
+        if (kind() != DRONE && kind() != MINION && --pen <= 0) discard();
     }
 
     void splash() {

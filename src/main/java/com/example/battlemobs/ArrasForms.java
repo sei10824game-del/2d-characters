@@ -192,6 +192,7 @@ public final class ArrasForms {
         boss("genghis", "Genghis", 5.5f, 90, 0xAA7744, ring(SN.dm(3f).rl(1.5f), 6), ring(MN.rl(4f), 3));
         boss("napoleon", "Napoleon", 5.5f, 90, 0x5577FF, ring(PO.dm(4f).sz(2.6f).rl(2f), 6), ring(DR.sz(1.8f), 6));
     }
+    static { for (Form f : ALL) if (f.guns.length > 0 && f.guns[0].type == 2 && f.range > 6) f.range = 6; }
     static Form find(String id) { return BY_ID.get(id); }
     static void shape(String id, String name, int sides, float r, float hp, float bd, int xp, int col, int sz) {
         new Form(id, name, null).k(Kind.SHAPE).sd(sides).r(r).hp(hp).bd(bd).spd(.15f).xp(xp).col(col).tm(NEUTRAL);

@@ -130,7 +130,7 @@ public class ArrasMob extends BMob {
             G g = f.guns[i];
             if (timer[i] > 0) { timer[i]--; continue; }
             if (t == null) continue;
-            if (!g.auto && (Math.abs(Mth.wrapDegrees(getYRot() + g.ang - aimTo(t))) > 22 || dist > f.range * 1.5 + 8)) continue;
+            if (!g.auto && g.type != 1 && g.type != 3 && (Math.abs(Mth.wrapDegrees(getYRot() - aimTo(t))) > 22 || dist > f.range * 1.5 + 8)) continue;
             if (g.auto && dist > f.range * 1.5 + 8) continue;
             if ((g.type == 1 || g.type == 3) && !droneRoom(f)) { timer[i] = 10; continue; }
             fire(g, t); timer[i] = (float) (14 * g.rel * Math.pow(.93, stat[6]));
