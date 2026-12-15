@@ -20,7 +20,7 @@ public class SpawnCard extends Item {
     }
     @Override public Component getName(ItemStack s) {
         CompoundTag t = s.getTag(); if (t == null) return super.getName(s);
-        return Component.literal(t.getString("fam") + ": " + t.getString("var") + " [" + t.getInt("team") + "]");
+        return Component.literal(t.getString("fam") + ": " + t.getString("var").replace("_", " ") + " [" + (t.getInt("team") == 0 && !t.getString("fam").equals("arras") ? "A" : t.getInt("team")) + "]");
     }
     @Override public InteractionResult useOn(UseOnContext c) {
         Level l = c.getLevel(); CompoundTag t = c.getItemInHand().getTag(); if (t == null) return InteractionResult.PASS;

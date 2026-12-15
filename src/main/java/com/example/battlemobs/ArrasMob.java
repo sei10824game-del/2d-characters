@@ -92,7 +92,7 @@ public class ArrasMob extends BMob {
         }
         if (tickCount % 10 == 0 || getTarget() == null || !getTarget().isAlive()) setTarget(pick());
         LivingEntity t = getTarget();
-        float aim = getYRot();
+        float aim = getYRot(), keep = getYRot();
         if (t != null) {
             Vec3 d = t.position().subtract(position()); double dist = Math.hypot(d.x, d.z);
             aim = (float) (Math.atan2(-d.x, d.z) * 180 / Math.PI);
@@ -107,7 +107,7 @@ public class ArrasMob extends BMob {
             if (tickCount % 100 == 0) heading = random.nextDouble() * 6.28;
             if (tickCount % 200 < 80) steer(new Vec3(Math.cos(heading), 0, Math.sin(heading)), sp * .4);
         }
-        if (!f.has("smash") || t == null) { float cur = getYRot(), nw = f.has("spin") ? cur + 25 : t != null ? Mth.approachDegrees(cur, aim, 24) : cur; setYRot(nw); yBodyRot = nw; yHeadRot = nw; }
+        if (!f.has("smash") || t == null) { float cur = keep, nw = f.has("spin") ? cur + 25 : t != null ? Mth.approachDegrees(cur, aim, 24) : cur; setYRot(nw); yBodyRot = nw; yHeadRot = nw; }
         // auto turrets track independently
         float ay = t != null ? aim : getYRot();
         float na = Mth.approachDegrees(autoYaw(), ay, 30); if (Math.abs(na - autoYaw()) > .5f) entityData.set(AUTO, na);
@@ -133,7 +133,7 @@ public class ArrasMob extends BMob {
             if (!g.auto && (Math.abs(Mth.wrapDegrees(getYRot() + g.ang - aimTo(t))) > 22 || dist > f.range * 1.5 + 8)) continue;
             if (g.auto && dist > f.range * 1.5 + 8) continue;
             if ((g.type == 1 || g.type == 3) && !droneRoom(f)) { timer[i] = 10; continue; }
-            fire(g, t); timer[i] = (float) (18 * g.rel * Math.pow(.93, stat[6]));
+            fire(g, t); timer[i] = (float) (14 * g.rel * Math.pow(.93, stat[6]));
         }
     }
     float aimTo(Entity t) { Vec3 d = t.position().subtract(position()); return (float) (Math.atan2(-d.x, d.z) * 180 / Math.PI); }
@@ -146,7 +146,7 @@ public class ArrasMob extends BMob {
         Vec3 c = position().add(0, getBbHeight() * .5, 0);
         if (g.auto) c = c.add(Math.cos(y0) * g.ox * R + -Math.sin(y0) * g.oz * R, 0, Math.sin(y0) * g.ox * R + Math.cos(y0) * g.oz * R);
         Vec3 m = c.add(pp.scale(g.off * R)).add(fw.scale(g.len * R));
-        float dmg = (float) (4 * g.dmg * (1 + .1 * stat[5]) * (1 + .03 * lvl()));
+        float dmg = (float) (7 * g.dmg * (1 + .1 * stat[5]) * (1 + .03 * lvl()));
         int col = ArrasForms.TEAM_COL[team()];
         int kind = switch (g.type) { case 1 -> BProj.DRONE; case 2 -> BProj.TRAP; case 3 -> BProj.MINION; case 4 -> BProj.SWARM; default -> BProj.BULLET; };
         float size = Math.min(1.6f, .25f * g.size * (f.r / .45f) * (1 + lvl() * .01f));
